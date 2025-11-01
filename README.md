@@ -10,9 +10,6 @@ virtual-weather-station/
 ├─ publisher.py
 └─ requirements.txt
 
-markdown
-Copy code
-
 ## Prerequisites
 - Docker & Docker Compose
 - Python 3.8+ and pip
@@ -61,15 +58,9 @@ In Node-RED Editor (http://localhost:1880) → Menu → Import → Clipboard →
 
 Run the publisher:
 
-bash
-Copy code
 python publisher.py
 Publisher sends JSON every ~2s to weather/station/1.
-
 Open dashboard:
-
-bash
-Copy code
 http://localhost:1880/ui
 Example payload
 json
@@ -84,19 +75,14 @@ Copy code
 Useful commands
 Stop services:
 
-bash
-Copy code
 docker compose down
+
 View logs:
 
-bash
-Copy code
 docker compose logs -f nodered
 docker compose logs -f mosquitto
 Install dashboard inside container (if needed):
 
-bash
-Copy code
 docker compose exec nodered bash
 cd /data
 npm install node-red-dashboard
