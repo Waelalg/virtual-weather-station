@@ -1,94 +1,166 @@
-# Virtual Weather Station
+# 🌦️ Virtual Weather Station (Node-RED + InfluxDB + Grafana)
 
-Simulated weather-station pipeline: **Python publisher → Mosquitto (MQTT) → Node-RED dashboard**. Runs locally with Docker Compose (no hardware).
+A fully containerized IoT simulation system that generates virtual weather data, stores it in an InfluxDB time-series database, and visualizes it in Grafana dashboards in real time.
 
-## Repo layout
-virtual-weather-station/
-├─ docker-compose.yml
-├─ mosquitto/config/mosquitto.conf
-├─ nodered-flow.json
-├─ publisher.py
-└─ requirements.txt
+---
 
-## Prerequisites
-- Docker & Docker Compose
-- Python 3.8+ and pip
+## 🚀 Project Overview
 
-## Quick start
-1. Clone and enter repo:
-```bash
-git clone <repo-url>
+This project simulates a **Virtual Weather Station** using Docker containers.  
+It demonstrates how IoT data can be **generated, stored, and visualized** with open-source tools.
+
+### 🧠 Architecture
+
+- **Node-RED** – Simulates temperature, humidity, and pressure readings and sends them to InfluxDB.  
+- **InfluxDB** – Stores time-series data (weather readings).  
+- **Grafana** – Visualizes the live data in interactive dashboards.
+
+---
+
+## 🧩 Technologies Used
+
+| Tool | Purpose |
+|------|----------|
+| 🟧 Node-RED | Data generation and flow management |
+| 🟢 InfluxDB | Time-series database |
+| 🟦 Grafana | Real-time visualization |
+| 🐳 Docker & Docker Compose | Container orchestration |
+
+---
+
+## ⚙️ Setup Instructions
+
+### 1️⃣ Clone the Repository
+
+```
+git clone https://github.com/<your-username>/virtual-weather-station.git
 cd virtual-weather-station
-(Optional but recommended) Create & activate venv, install Python deps:
+2️⃣ Start the Containers
 
-bash
-Copy code
-python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# macOS / Linux:
-source .venv/bin/activate
 
-pip install -r requirements.txt
-requirements.txt should contain:
+docker-compose up -d
+This will start:
 
-Copy code
-paho-mqtt
-Start services:
+Node-RED (port 1880)
 
-bash
-Copy code
-docker compose up -d
-Install Node-RED dashboard (one-time):
+InfluxDB (port 8086)
 
-Browser: open http://localhost:1880 → Menu → Manage palette → Install → search node-red-dashboard → install
+Grafana (port 3000)
 
-OR CLI (inside compose):
+Check running containers:
 
-bash
-Copy code
-docker compose exec nodered bash
-cd /data
-npm install node-red-dashboard
-exit
-docker compose restart nodered
-Import Node-RED flow:
 
-In Node-RED Editor (http://localhost:1880) → Menu → Import → Clipboard → paste nodered-flow.json content → Import → Deploy.
 
-Run the publisher:
+docker ps
+3️⃣ Configure InfluxDB
+You can create the database either with Docker CLI or cURL.
 
-python publisher.py
-Publisher sends JSON every ~2s to weather/station/1.
-Open dashboard:
-http://localhost:1880/ui
-Example payload
-json
-Copy code
-{
-  "device_id": "station-1",
-  "timestamp": "2025-11-01T17:00:00Z",
-  "temperature": 23.4,
-  "humidity": 55.2,
-  "pressure": 1013.2
-}
-Useful commands
-Stop services:
+Option 1: Using Docker CLI
 
-docker compose down
 
-View logs:
+docker-compose exec influxdb influx -execute "CREATE DATABASE weather"
+Option 2: Using cURL
 
-docker compose logs -f nodered
-docker compose logs -f mosquitto
-Install dashboard inside container (if needed):
 
-docker compose exec nodered bash
-cd /data
-npm install node-red-dashboard
-exit
-docker compose restart nodered
-Quick troubleshooting
-Dashboard shows "Please add some UI nodes…": ensure node-red-dashboard is installed and the flow is deployed (re-import nodered-flow.json after installing).
+curl -XPOST "http://localhost:8086/query" --data-urlencode "q=CREATE DATABASE weather"
+4️⃣ Configure Node-RED
+Open Node-RED: http://localhost:1880
 
-No data on dashboard: confirm python publisher.py prints Published: {...} and the MQTT broker host in Node-RED mqtt config matches your setup (mosquitto when using Docker Compose; localhost if Node-RED runs locally).
+Import your flows.json file (from this repo).
+
+Open the InfluxDB node in the flow:
+
+Server: influxdb:8086
+
+Database: weather
+
+Deploy the flow.
+
+Open Node-RED Dashboard → check live generated weather data.
+
+5️⃣ Configure Grafana
+Open Grafana: http://localhost:3000
+
+Default login: admin / admin (you’ll be asked to set a new password).
+
+Add Data Source:
+
+Type: InfluxDB
+
+URL: http://influxdb:8086
+
+Database: weather
+
+Access: Server
+
+Click Save & Test → should show “Data source is working”.
+
+Create Dashboard:
+
+New Dashboard → Add Panel.
+
+Example Query (for Temperature):
+
+sql
+
+SELECT mean("temperature") FROM "weather" WHERE $timeFilter GROUP BY time($__interval) fill(null)
+Repeat for humidity and pressure.
+
+📊 Example Visualization
+Metric	Query	Visualization
+Temperature	SELECT mean("temperature") ...	Line graph
+Humidity	SELECT mean("humidity") ...	Gauge or line graph
+Pressure	SELECT mean("pressure") ...	Line graph
+
+🧠 How It Works
+Node-RED simulates data every few seconds.
+
+Each reading is written into InfluxDB.
+
+Grafana queries InfluxDB and displays charts updating in real time.
+
+🧹 Useful Commands
+Command	Description
+docker-compose up -d	Start all containers
+docker-compose down	Stop all containers
+docker logs <container>	View container logs
+docker exec -it influxdb /bin/	Access InfluxDB shell
+
+🧾 .gitignore
+Example .gitignore for this project:
+
+
+
+# Ignore data volumes
+influxdb/data/
+grafana/data/
+
+# Node-RED runtime data
+node-red/.config*
+node-red/node_modules/
+node-red/*.log
+node-red/package-lock.json
+
+# Docker artifacts
+*.pid
+*.sock
+.env
+🧱 Folder Structure
+cpp
+
+virtual-weather-station/
+│
+├── docker-compose.yml
+├── node-red/
+│   ├── flows.json
+│   └── settings.js
+│
+├── grafana/
+│   ├── provisioning/ (optional)
+│   └── dashboards/ (optional)
+│
+├── influxdb/
+│   └── data/ (ignored)
+│
+├── README.md
+└── .gitignore
