@@ -1,0 +1,431 @@
+0 verbose cli /usr/local/bin/node /usr/local/bin/npm
+1 info using npm@10.8.2
+2 info using node@v20.19.5
+3 silly config load:file:/usr/local/lib/node_modules/npm/npmrc
+4 silly config load:file:/usr/src/node-red/.npmrc
+5 silly config load:file:/usr/local/etc/npmrc
+6 verbose title npm install node-red-dashboard
+7 verbose argv "install" "node-red-dashboard"
+8 verbose logfile logs-max:10 dir:/data/.npm/_logs/2025-11-01T17_00_15_922Z-
+9 verbose logfile /data/.npm/_logs/2025-11-01T17_00_15_922Z-debug-0.log
+10 silly packumentCache heap:2010382336 maxSize:502595584 maxEntrySize:251297792
+11 silly logfile done cleaning log files
+12 silly idealTree buildDeps
+13 silly fetch manifest node-red-dashboard@*
+14 silly packumentCache full:https://registry.npmjs.org/node-red-dashboard cache-miss
+15 http fetch GET 200 https://registry.npmjs.org/npm 874ms
+16 http fetch GET 200 https://registry.npmjs.org/node-red-dashboard 917ms (cache revalidated)
+17 silly packumentCache full:https://registry.npmjs.org/node-red-dashboard set size:549868 disposed:false
+18 silly placeDep ROOT node-red-dashboard@3.6.6 OK for: node-red-docker@4.1.1 want: *
+19 silly fetch manifest gridstack@^0.6.4
+20 silly packumentCache full:https://registry.npmjs.org/gridstack cache-miss
+21 silly fetch manifest socket.io@^4.8.1
+22 silly packumentCache full:https://registry.npmjs.org/socket.io cache-miss
+23 silly fetch manifest compression@^1.8.1
+24 silly packumentCache full:https://registry.npmjs.org/compression cache-miss
+25 http fetch GET 200 https://registry.npmjs.org/compression 118ms (cache revalidated)
+26 silly packumentCache full:https://registry.npmjs.org/compression set size:98467 disposed:false
+27 http fetch GET 200 https://registry.npmjs.org/gridstack 209ms (cache revalidated)
+28 silly packumentCache full:https://registry.npmjs.org/gridstack set size:522889 disposed:false
+29 http fetch GET 200 https://registry.npmjs.org/socket.io 385ms (cache revalidated)
+30 silly packumentCache full:https://registry.npmjs.org/socket.io set size:373575 disposed:false
+31 silly placeDep ROOT compression@1.8.1 OK for: node-red-dashboard@3.6.6 want: ^1.8.1
+32 silly placeDep ROOT gridstack@0.6.4 OK for: node-red-dashboard@3.6.6 want: ^0.6.4
+33 silly placeDep ROOT socket.io@4.8.1 OK for: node-red-dashboard@3.6.6 want: ^4.8.1
+34 silly fetch manifest compressible@~2.0.18
+35 silly packumentCache full:https://registry.npmjs.org/compressible cache-miss
+36 silly fetch manifest negotiator@~0.6.4
+37 silly packumentCache full:https://registry.npmjs.org/negotiator cache-miss
+38 silly fetch manifest safe-buffer@5.2.1
+39 silly packumentCache full:https://registry.npmjs.org/safe-buffer cache-miss
+40 silly fetch manifest jquery@^1.8 || 2 || 3
+41 silly packumentCache full:https://registry.npmjs.org/jquery cache-miss
+42 silly fetch manifest debug@~4.3.2
+43 silly packumentCache full:https://registry.npmjs.org/debug cache-miss
+44 silly fetch manifest base64id@~2.0.0
+45 silly packumentCache full:https://registry.npmjs.org/base64id cache-miss
+46 silly fetch manifest engine.io@~6.6.0
+47 silly packumentCache full:https://registry.npmjs.org/engine.io cache-miss
+48 http fetch GET 200 https://registry.npmjs.org/negotiator 141ms (cache revalidated)
+49 silly packumentCache full:https://registry.npmjs.org/negotiator set size:48046 disposed:false
+50 silly fetch manifest socket.io-parser@~4.2.4
+51 silly packumentCache full:https://registry.npmjs.org/socket.io-parser cache-miss
+52 http fetch GET 200 https://registry.npmjs.org/safe-buffer 154ms (cache revalidated)
+53 silly packumentCache full:https://registry.npmjs.org/safe-buffer set size:41183 disposed:false
+54 silly fetch manifest socket.io-adapter@~2.5.2
+55 silly packumentCache full:https://registry.npmjs.org/socket.io-adapter cache-miss
+56 http fetch GET 200 https://registry.npmjs.org/jquery 196ms (cache revalidated)
+57 silly packumentCache full:https://registry.npmjs.org/jquery set size:177082 disposed:false
+58 http fetch GET 200 https://registry.npmjs.org/compressible 311ms (cache revalidated)
+59 silly packumentCache full:https://registry.npmjs.org/compressible set size:61733 disposed:false
+60 http fetch GET 200 https://registry.npmjs.org/debug 307ms (cache revalidated)
+61 silly packumentCache full:https://registry.npmjs.org/debug set size:195840 disposed:false
+62 http fetch GET 200 https://registry.npmjs.org/socket.io-parser 189ms (cache revalidated)
+63 silly packumentCache full:https://registry.npmjs.org/socket.io-parser set size:117471 disposed:false
+64 http fetch GET 200 https://registry.npmjs.org/base64id 331ms (cache revalidated)
+65 silly packumentCache full:https://registry.npmjs.org/base64id set size:6136 disposed:false
+66 http fetch GET 200 https://registry.npmjs.org/socket.io-adapter 205ms (cache revalidated)
+67 silly packumentCache full:https://registry.npmjs.org/socket.io-adapter set size:65427 disposed:false
+68 http fetch GET 200 https://registry.npmjs.org/engine.io 359ms (cache revalidated)
+69 silly packumentCache full:https://registry.npmjs.org/engine.io set size:380957 disposed:false
+70 silly placeDep ROOT compressible@2.0.18 OK for: compression@1.8.1 want: ~2.0.18
+71 silly placeDep node_modules/compression negotiator@0.6.4 OK for: compression@1.8.1 want: ~0.6.4
+72 silly placeDep node_modules/compression safe-buffer@5.2.1 OK for: compression@1.8.1 want: 5.2.1
+73 silly placeDep ROOT jquery@3.7.1 OK for: gridstack@0.6.4 want: ^1.8 || 2 || 3
+74 silly placeDep ROOT base64id@2.0.0 OK for: socket.io@4.8.1 want: ~2.0.0
+75 silly placeDep node_modules/socket.io debug@4.3.7 OK for: socket.io@4.8.1 want: ~4.3.2
+76 silly placeDep ROOT engine.io@6.6.4 OK for: socket.io@4.8.1 want: ~6.6.0
+77 silly placeDep ROOT socket.io-adapter@2.5.5 OK for: socket.io@4.8.1 want: ~2.5.2
+78 silly placeDep ROOT socket.io-parser@4.2.4 OK for: socket.io@4.8.1 want: ~4.2.4
+79 silly fetch manifest ms@^2.1.3
+80 silly packumentCache full:https://registry.npmjs.org/ms cache-miss
+81 silly fetch manifest @types/cors@^2.8.12
+82 silly packumentCache full:https://registry.npmjs.org/@types%2fcors cache-miss
+83 silly fetch manifest debug@~4.3.1
+84 silly packumentCache full:https://registry.npmjs.org/debug cache-hit
+85 silly fetch manifest engine.io-parser@~5.2.1
+86 silly packumentCache full:https://registry.npmjs.org/engine.io-parser cache-miss
+87 silly fetch manifest ws@~8.17.1
+88 silly packumentCache full:https://registry.npmjs.org/ws cache-miss
+89 silly fetch manifest debug@~4.3.4
+90 silly packumentCache full:https://registry.npmjs.org/debug cache-hit
+91 silly fetch manifest ws@~8.17.1
+92 silly packumentCache full:https://registry.npmjs.org/ws cache-miss
+93 silly fetch manifest @socket.io/component-emitter@~3.1.0
+94 silly packumentCache full:https://registry.npmjs.org/@socket.io%2fcomponent-emitter cache-miss
+95 http fetch GET 200 https://registry.npmjs.org/ms 164ms (cache revalidated)
+96 silly packumentCache full:https://registry.npmjs.org/ms set size:92208 disposed:false
+97 http fetch GET 200 https://registry.npmjs.org/ws 163ms (cache revalidated)
+98 silly packumentCache full:https://registry.npmjs.org/ws set size:410885 disposed:false
+99 http fetch GET 200 https://registry.npmjs.org/ws 178ms (cache revalidated)
+100 silly packumentCache full:https://registry.npmjs.org/ws set size:410885 disposed:false
+101 silly packumentCache full:https://registry.npmjs.org/ws dispose
+102 http fetch GET 200 https://registry.npmjs.org/engine.io-parser 222ms (cache revalidated)
+103 silly packumentCache full:https://registry.npmjs.org/engine.io-parser set size:116455 disposed:false
+104 http fetch GET 200 https://registry.npmjs.org/@types%2fcors 294ms (cache revalidated)
+105 silly packumentCache full:https://registry.npmjs.org/@types%2fcors set size:56991 disposed:false
+106 http fetch GET 200 https://registry.npmjs.org/@socket.io%2fcomponent-emitter 324ms (cache revalidated)
+107 silly packumentCache full:https://registry.npmjs.org/@socket.io%2fcomponent-emitter set size:14099 disposed:false
+108 silly fetch manifest bufferutil@^4.0.1
+109 silly packumentCache full:https://registry.npmjs.org/bufferutil cache-miss
+110 http fetch GET 200 https://registry.npmjs.org/bufferutil 121ms (cache revalidated)
+111 silly packumentCache full:https://registry.npmjs.org/bufferutil set size:51033 disposed:false
+112 silly fetch manifest utf-8-validate@>=5.0.2
+113 silly packumentCache full:https://registry.npmjs.org/utf-8-validate cache-miss
+114 http fetch GET 200 https://registry.npmjs.org/utf-8-validate 116ms (cache revalidated)
+115 silly packumentCache full:https://registry.npmjs.org/utf-8-validate set size:75205 disposed:false
+116 silly placeDep ROOT @types/cors@2.8.19 OK for: engine.io@6.6.4 want: ^2.8.12
+117 silly placeDep node_modules/engine.io debug@4.3.7 OK for: engine.io@6.6.4 want: ~4.3.1
+118 silly placeDep ROOT engine.io-parser@5.2.3 OK for: engine.io@6.6.4 want: ~5.2.1
+119 silly placeDep node_modules/engine.io ws@8.17.1 OK for: engine.io@6.6.4 want: ~8.17.1
+120 silly placeDep node_modules/socket.io-adapter debug@4.3.7 OK for: socket.io-adapter@2.5.5 want: ~4.3.4
+121 silly placeDep node_modules/socket.io-adapter ws@8.17.1 OK for: socket.io-adapter@2.5.5 want: ~8.17.1
+122 silly placeDep ROOT @socket.io/component-emitter@3.1.2 OK for: socket.io-parser@4.2.4 want: ~3.1.0
+123 silly placeDep node_modules/socket.io-parser debug@4.3.7 OK for: socket.io-parser@4.2.4 want: ~4.3.1
+124 silly placeDep node_modules/engine.io ms@2.1.3 OK for: debug@4.3.7 want: ^2.1.3
+125 silly placeDep node_modules/socket.io-adapter ms@2.1.3 OK for: debug@4.3.7 want: ^2.1.3
+126 silly placeDep node_modules/socket.io-parser ms@2.1.3 OK for: debug@4.3.7 want: ^2.1.3
+127 silly placeDep node_modules/socket.io ms@2.1.3 OK for: debug@4.3.7 want: ^2.1.3
+128 silly reify moves {}
+129 silly audit bulk request {
+129 silly audit   '@babel/runtime': [ '7.28.4' ],
+129 silly audit   '@isaacs/fs-minipass': [ '4.0.1' ],
+129 silly audit   '@node-red/editor-api': [ '4.1.1' ],
+129 silly audit   '@node-red/editor-client': [ '4.1.1' ],
+129 silly audit   '@node-red/nodes': [ '4.1.1' ],
+129 silly audit   '@node-red/registry': [ '4.1.1' ],
+129 silly audit   '@node-red/runtime': [ '4.1.1' ],
+129 silly audit   '@node-red/util': [ '4.1.1' ],
+129 silly audit   '@node-rs/bcrypt': [ '1.10.7' ],
+129 silly audit   '@node-rs/bcrypt-linux-x64-musl': [ '1.10.7' ],
+129 silly audit   '@sindresorhus/is': [ '5.6.0' ],
+129 silly audit   '@szmarczak/http-timer': [ '5.0.1' ],
+129 silly audit   '@types/http-cache-semantics': [ '4.0.4' ],
+129 silly audit   '@types/node': [ '24.7.2' ],
+129 silly audit   '@types/readable-stream': [ '4.0.21' ],
+129 silly audit   '@types/ws': [ '8.18.1' ],
+129 silly audit   abbrev: [ '1.1.1' ],
+129 silly audit   'abort-controller': [ '3.0.0' ],
+129 silly audit   accepts: [ '1.3.8' ],
+129 silly audit   acorn: [ '8.15.0' ],
+129 silly audit   'acorn-walk': [ '8.3.4' ],
+129 silly audit   'agent-base': [ '6.0.2' ],
+129 silly audit   debug: [ '4.4.3', '2.6.9', '4.3.7' ],
+129 silly audit   ms: [ '2.1.3', '2.0.0' ],
+129 silly audit   ajv: [ '8.17.1' ],
+129 silly audit   'ansi-colors': [ '4.1.3' ],
+129 silly audit   'ansi-regex': [ '5.0.1' ],
+129 silly audit   'ansi-styles': [ '4.3.0' ],
+129 silly audit   'append-field': [ '1.0.0' ],
+129 silly audit   argparse: [ '2.0.1' ],
+129 silly audit   'array-flatten': [ '1.1.1' ],
+129 silly audit   'async-mutex': [ '0.5.0' ],
+129 silly audit   asynckit: [ '0.4.0' ],
+129 silly audit   axios: [ '1.12.2' ],
+129 silly audit   'base64-js': [ '1.5.1' ],
+129 silly audit   'basic-auth': [ '2.0.1' ],
+129 silly audit   bcryptjs: [ '3.0.2' ],
+129 silly audit   bl: [ '6.1.3' ],
+129 silly audit   'body-parser': [ '1.20.3' ],
+129 silly audit   'iconv-lite': [ '0.4.24', '0.6.3' ],
+129 silly audit   'raw-body': [ '2.5.2', '3.0.0' ],
+129 silly audit   boolbase: [ '1.0.0' ],
+129 silly audit   buffer: [ '6.0.3' ],
+129 silly audit   'buffer-from': [ '1.1.2' ],
+129 silly audit   busboy: [ '1.6.0' ],
+129 silly audit   bytes: [ '3.1.2' ],
+129 silly audit   'cacheable-lookup': [ '7.0.0' ],
+129 silly audit   'cacheable-request': [ '10.2.14' ],
+129 silly audit   'call-bind-apply-helpers': [ '1.0.2' ],
+129 silly audit   'call-bound': [ '1.0.4' ],
+129 silly audit   chalk: [ '4.1.2' ],
+129 silly audit   cheerio: [ '1.0.0-rc.10' ],
+129 silly audit   'cheerio-select': [ '1.6.0' ],
+129 silly audit   chownr: [ '3.0.0' ],
+129 silly audit   'cli-table': [ '0.3.11' ],
+129 silly audit   clone: [ '2.1.2' ],
+129 silly audit   'color-convert': [ '2.0.1' ],
+129 silly audit   'color-name': [ '1.1.4' ],
+129 silly audit   colors: [ '1.0.3' ],
+129 silly audit   'combined-stream': [ '1.0.8' ],
+129 silly audit   commist: [ '3.2.0' ],
+129 silly audit   'concat-stream': [ '2.0.0' ],
+129 silly audit   'readable-stream': [ '3.6.2', '4.7.0' ],
+129 silly audit   'content-disposition': [ '0.5.4' ],
+129 silly audit   'safe-buffer': [ '5.2.1', '5.1.2' ],
+129 silly audit   'content-type': [ '1.0.5' ],
+129 silly audit   cookie: [ '0.7.2', '0.7.1' ],
+129 silly audit   'cookie-parser': [ '1.4.7' ],
+129 silly audit   'cookie-signature': [ '1.0.6', '1.0.7' ],
+129 silly audit   cors: [ '2.8.5' ],
+129 silly audit   cronosjs: [ '1.7.1' ],
+129 silly audit   'css-select': [ '4.3.0' ],
+129 silly audit   'css-what': [ '6.2.2' ],
+129 silly audit   'decompress-response': [ '6.0.0' ],
+129 silly audit   'mimic-response': [ '3.1.0', '4.0.0' ],
+129 silly audit   'defer-to-connect': [ '2.0.1' ],
+129 silly audit   'delayed-stream': [ '1.0.0' ],
+129 silly audit   denque: [ '2.1.0' ],
+129 silly audit   depd: [ '2.0.0' ],
+129 silly audit   destroy: [ '1.2.0' ],
+129 silly audit   'dom-serializer': [ '1.4.1' ],
+129 silly audit   domelementtype: [ '2.3.0' ],
+129 silly audit   domhandler: [ '4.3.1' ],
+129 silly audit   domutils: [ '2.8.0' ],
+129 silly audit   'dunder-proto': [ '1.0.1' ],
+129 silly audit   'ee-first': [ '1.1.1' ],
+129 silly audit   encodeurl: [ '2.0.0', '1.0.2' ],
+129 silly audit   enquirer: [ '2.4.1' ],
+129 silly audit   entities: [ '2.2.0' ],
+129 silly audit   'es-define-property': [ '1.0.1' ],
+129 silly audit   'es-errors': [ '1.3.0' ],
+129 silly audit   'es-object-atoms': [ '1.1.1' ],
+129 silly audit   'es-set-tostringtag': [ '2.1.0' ],
+129 silly audit   'escape-html': [ '1.0.3' ],
+129 silly audit   etag: [ '1.8.1' ],
+129 silly audit   'event-target-shim': [ '5.0.1' ],
+129 silly audit   events: [ '3.3.0' ],
+129 silly audit   express: [ '4.21.2' ],
+129 silly audit   'express-session': [ '1.18.2' ],
+129 silly audit   'fast-deep-equal': [ '3.1.3' ],
+129 silly audit   'fast-unique-numbers': [ '8.0.13' ],
+129 silly audit   'fast-uri': [ '3.1.0' ],
+129 silly audit   finalhandler: [ '1.3.1' ],
+129 silly audit   'follow-redirects': [ '1.15.11' ],
+129 silly audit   'form-data': [ '4.0.4' ],
+129 silly audit   'form-data-encoder': [ '2.1.4' ],
+129 silly audit   forwarded: [ '0.2.0' ],
+129 silly audit   fresh: [ '0.5.2' ],
+129 silly audit   'fs-extra': [ '11.3.0' ],
+129 silly audit   'function-bind': [ '1.1.2' ],
+129 silly audit   'get-intrinsic': [ '1.3.0' ],
+129 silly audit   'get-proto': [ '1.0.1' ],
+129 silly audit   'get-stream': [ '6.0.1' ],
+129 silly audit   gopd: [ '1.2.0' ],
+129 silly audit   got: [ '12.6.1' ],
+129 silly audit   'graceful-fs': [ '4.2.11' ],
+129 silly audit   'has-flag': [ '4.0.0' ],
+129 silly audit   'has-symbols': [ '1.1.0' ],
+129 silly audit   'has-tostringtag': [ '1.0.2' ],
+129 silly audit   'hash-sum': [ '2.0.0' ],
+129 silly audit   hasown: [ '2.0.2' ],
+129 silly audit   'help-me': [ '5.0.0' ],
+129 silly audit   hpagent: [ '1.2.0' ],
+129 silly audit   htmlparser2: [ '6.1.0' ],
+129 silly audit   'http-cache-semantics': [ '4.2.0' ],
+129 silly audit   'http-errors': [ '2.0.0' ],
+129 silly audit   'http2-wrapper': [ '2.2.1' ],
+129 silly audit   'https-proxy-agent': [ '5.0.1' ],
+129 silly audit   i18next: [ '24.2.3' ],
+129 silly audit   ieee754: [ '1.2.1' ],
+129 silly audit   inherits: [ '2.0.4' ],
+129 silly audit   'ip-address': [ '10.0.1' ],
+129 silly audit   'ipaddr.js': [ '1.9.1' ],
+129 silly audit   'is-utf8': [ '0.2.1' ],
+129 silly audit   'js-sdsl': [ '4.3.0' ],
+129 silly audit   'js-yaml': [ '4.1.0' ],
+129 silly audit   'json-buffer': [ '3.0.1' ],
+129 silly audit   'json-schema-traverse': [ '1.0.0' ],
+129 silly audit   'json-stringify-safe': [ '5.0.1' ],
+129 silly audit   jsonata: [ '2.0.6' ],
+129 silly audit   jsonfile: [ '6.2.0' ],
+129 silly audit   keyv: [ '4.5.4' ],
+129 silly audit   'lodash.clonedeep': [ '4.5.0' ],
+129 silly audit   'lowercase-keys': [ '3.0.0' ],
+129 silly audit   'lru-cache': [ '4.1.5', '10.4.3' ],
+129 silly audit   'math-intrinsics': [ '1.1.0' ],
+129 silly audit   'media-typer': [ '1.1.0', '0.3.0' ],
+129 silly audit   memorystore: [ '1.6.7' ],
+129 silly audit   'merge-descriptors': [ '1.0.3' ],
+129 silly audit   methods: [ '1.1.2' ],
+129 silly audit   mime: [ '3.0.0', '1.6.0' ],
+129 silly audit   'mime-db': [ '1.52.0' ],
+129 silly audit   'mime-types': [ '2.1.35' ],
+129 silly audit   minimist: [ '1.2.8' ],
+129 silly audit   minipass: [ '7.1.2' ],
+129 silly audit   minizlib: [ '3.1.0' ],
+129 silly audit   mkdirp: [ '0.5.6', '3.0.1' ],
+129 silly audit   moment: [ '2.30.1' ],
+129 silly audit   'moment-timezone': [ '0.5.48' ],
+129 silly audit   mqtt: [ '5.11.0' ],
+129 silly audit   ws: [ '8.18.3', '7.5.10', '8.17.1' ],
+129 silly audit   'mqtt-packet': [ '9.0.2' ],
+129 silly audit   multer: [ '2.0.2' ],
+129 silly audit   mustache: [ '4.2.0' ],
+129 silly audit   'mute-stream': [ '1.0.0' ],
+129 silly audit   negotiator: [ '0.6.3', '0.6.4' ],
+129 silly audit   'node-red': [ '4.1.1' ],
+129 silly audit   'node-red-admin': [ '4.1.2' ],
+129 silly audit   'node-watch': [ '0.7.4' ],
+129 silly audit   nopt: [ '5.0.0' ],
+129 silly audit   'normalize-url': [ '8.1.0' ],
+129 silly audit   'nth-check': [ '2.1.1' ],
+129 silly audit   'number-allocator': [ '1.0.14' ],
+129 silly audit   oauth2orize: [ '1.12.0' ],
+129 silly audit   'object-assign': [ '4.1.1' ],
+129 silly audit   'object-inspect': [ '1.13.4' ],
+129 silly audit   'on-finished': [ '2.4.1' ],
+129 silly audit   'on-headers': [ '1.1.0' ],
+129 silly audit   'p-cancelable': [ '3.0.0' ],
+129 silly audit   parse5: [ '6.0.1' ],
+129 silly audit   'parse5-htmlparser2-tree-adapter': [ '6.0.1' ],
+129 silly audit   parseurl: [ '1.3.3' ],
+129 silly audit   passport: [ '0.7.0' ],
+129 silly audit   'passport-http-bearer': [ '1.0.1' ],
+129 silly audit   'passport-oauth2-client-password': [ '0.1.2' ],
+129 silly audit   'passport-strategy': [ '1.0.0' ],
+129 silly audit   'path-to-regexp': [ '0.1.12' ],
+129 silly audit   pause: [ '0.0.1' ],
+129 silly audit   process: [ '0.11.10' ],
+129 silly audit   'process-nextick-args': [ '2.0.1' ],
+129 silly audit   'proxy-addr': [ '2.0.7' ],
+129 silly audit   'proxy-from-env': [ '1.1.0' ],
+129 silly audit   pseudomap: [ '1.0.2' ],
+129 silly audit   qs: [ '6.13.0' ],
+129 silly audit   'quick-lru': [ '5.1.1' ],
+129 silly audit   'random-bytes': [ '1.0.0' ],
+129 silly audit   'range-parser': [ '1.2.1' ],
+129 silly audit   read: [ '3.0.1' ],
+129 silly audit   reinterval: [ '1.1.0' ],
+129 silly audit   'require-from-string': [ '2.0.2' ],
+129 silly audit   'resolve-alpn': [ '1.2.1' ],
+129 silly audit   responselike: [ '3.0.0' ],
+129 silly audit   rfdc: [ '1.4.1' ],
+129 silly audit   'safer-buffer': [ '2.1.2' ],
+129 silly audit   sax: [ '1.4.1' ],
+129 silly audit   semver: [ '7.7.1' ],
+129 silly audit   send: [ '0.19.0' ],
+129 silly audit   'serve-static': [ '1.16.2' ],
+129 silly audit   setprototypeof: [ '1.2.0' ],
+129 silly audit   'side-channel': [ '1.1.0' ],
+129 silly audit   'side-channel-list': [ '1.0.0' ],
+129 silly audit   'side-channel-map': [ '1.0.1' ],
+129 silly audit   'side-channel-weakmap': [ '1.0.2' ],
+129 silly audit   'smart-buffer': [ '4.2.0' ],
+129 silly audit   socks: [ '2.8.7' ],
+129 silly audit   split2: [ '4.2.0' ],
+129 silly audit   statuses: [ '2.0.1' ],
+129 silly audit   streamsearch: [ '1.1.0' ],
+129 silly audit   string_decoder: [ '1.3.0' ],
+129 silly audit   'strip-ansi': [ '6.0.1' ],
+129 silly audit   'supports-color': [ '7.2.0' ],
+129 silly audit   tar: [ '7.4.3' ],
+129 silly audit   yallist: [ '5.0.0', '2.1.2' ],
+129 silly audit   tldts: [ '6.1.86' ],
+129 silly audit   'tldts-core': [ '6.1.86' ],
+129 silly audit   toidentifier: [ '1.0.1' ],
+129 silly audit   'tough-cookie': [ '5.1.2' ],
+129 silly audit   tslib: [ '2.8.1' ],
+129 silly audit   'type-is': [ '1.6.18' ],
+129 silly audit   typedarray: [ '0.0.6' ],
+129 silly audit   'uglify-js': [ '3.19.3' ],
+129 silly audit   'uid-safe': [ '2.1.5' ],
+129 silly audit   uid2: [ '0.0.4' ],
+129 silly audit   'undici-types': [ '7.14.0' ],
+129 silly audit   universalify: [ '2.0.1' ],
+129 silly audit   unpipe: [ '1.0.0' ],
+129 silly audit   'util-deprecate': [ '1.0.2' ],
+129 silly audit   'utils-merge': [ '1.0.1' ],
+129 silly audit   uuid: [ '9.0.1' ],
+129 silly audit   vary: [ '1.1.2' ],
+129 silly audit   'worker-timers': [ '7.1.8' ],
+129 silly audit   'worker-timers-broker': [ '6.1.8' ],
+129 silly audit   'worker-timers-worker': [ '7.0.71' ],
+129 silly audit   xml2js: [ '0.6.2' ],
+129 silly audit   xmlbuilder: [ '11.0.1' ],
+129 silly audit   xtend: [ '4.0.2' ],
+129 silly audit   'node-red-dashboard': [ '3.6.6' ],
+129 silly audit   compression: [ '1.8.1' ],
+129 silly audit   gridstack: [ '0.6.4' ],
+129 silly audit   'socket.io': [ '4.8.1' ],
+129 silly audit   compressible: [ '2.0.18' ],
+129 silly audit   jquery: [ '3.7.1' ],
+129 silly audit   base64id: [ '2.0.0' ],
+129 silly audit   'engine.io': [ '6.6.4' ],
+129 silly audit   'socket.io-adapter': [ '2.5.5' ],
+129 silly audit   'socket.io-parser': [ '4.2.4' ],
+129 silly audit   '@types/cors': [ '2.8.19' ],
+129 silly audit   'engine.io-parser': [ '5.2.3' ],
+129 silly audit   '@socket.io/component-emitter': [ '3.1.2' ]
+129 silly audit }
+130 warn deprecated node-red-dashboard@3.6.6: No longer maintained - please look at alternatives such as @flowfuse/node-red-dashboard or node-red-contrib-uibuilder
+131 info run node-red-dashboard@3.6.6 postinstall node_modules/node-red-dashboard node fixgrid.js
+132 http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 269ms
+133 silly audit report {}
+134 info run node-red-dashboard@3.6.6 postinstall { code: 0, signal: null }
+135 silly ADD node_modules/@socket.io/component-emitter
+136 silly ADD node_modules/engine.io-parser
+137 silly ADD node_modules/@types/cors
+138 silly ADD node_modules/socket.io-parser
+139 silly ADD node_modules/socket.io-parser/node_modules/ms
+140 silly ADD node_modules/socket.io-parser/node_modules/debug
+141 silly ADD node_modules/socket.io-adapter
+142 silly ADD node_modules/socket.io-adapter/node_modules/ms
+143 silly ADD node_modules/socket.io-adapter/node_modules/ws
+144 silly ADD node_modules/socket.io-adapter/node_modules/debug
+145 silly ADD node_modules/engine.io
+146 silly ADD node_modules/engine.io/node_modules/ms
+147 silly ADD node_modules/engine.io/node_modules/ws
+148 silly ADD node_modules/engine.io/node_modules/debug
+149 silly ADD node_modules/base64id
+150 silly ADD node_modules/jquery
+151 silly ADD node_modules/compressible
+152 silly ADD node_modules/socket.io
+153 silly ADD node_modules/socket.io/node_modules/ms
+154 silly ADD node_modules/socket.io/node_modules/debug
+155 silly ADD node_modules/gridstack
+156 silly ADD node_modules/compression
+157 silly ADD node_modules/compression/node_modules/safe-buffer
+158 silly ADD node_modules/compression/node_modules/negotiator
+159 silly ADD node_modules/node-red-dashboard
+160 verbose cwd /usr/src/node-red
+161 verbose os Linux 6.6.87.2-microsoft-standard-WSL2
+162 verbose node v20.19.5
+163 verbose npm  v10.8.2
+164 notice
+164 notice New [31mmajor[39m version of npm available! [31m10.8.2[39m -> [34m11.6.2[39m
+164 notice Changelog: [34mhttps://github.com/npm/cli/releases/tag/v11.6.2[39m
+164 notice To update run: [4mnpm install -g npm@11.6.2[24m
+164 notice  { force: true, [Symbol(proc-log.meta)]: true }
+165 verbose exit 0
+166 info ok
