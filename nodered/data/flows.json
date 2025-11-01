@@ -1,8 +1,8 @@
 [
     {
-        "id": "b1a3a4c6.7f2a18",
+        "id": "7cf93f082104e584",
         "type": "tab",
-        "label": "Virtual Weather Station",
+        "label": "Weather -> Influx",
         "disabled": false,
         "info": ""
     },
@@ -44,27 +44,122 @@
         "collapse": false
     },
     {
-        "id": "mqtt_in",
+        "id": "5b01d417e879464f",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "b2606f5b9f17c0c7",
         "type": "mqtt in",
-        "z": "b1a3a4c6.7f2a18",
+        "z": "7cf93f082104e584",
         "name": "MQTT in - weather/station/1",
         "topic": "weather/station/1",
         "qos": "1",
-        "datatype": "auto",
         "broker": "mqtt_broker",
         "inputs": 0,
         "x": 160,
         "y": 120,
         "wires": [
             [
-                "json_parse"
+                "d77fa3be474d1cad"
             ]
         ]
     },
     {
-        "id": "json_parse",
+        "id": "d77fa3be474d1cad",
         "type": "json",
-        "z": "b1a3a4c6.7f2a18",
+        "z": "7cf93f082104e584",
         "name": "Parse JSON",
         "property": "payload",
         "action": "",
@@ -73,42 +168,66 @@
         "y": 120,
         "wires": [
             [
-                "normalize"
+                "c43faabe558cf905"
             ]
         ]
     },
     {
-        "id": "normalize",
+        "id": "c43faabe558cf905",
         "type": "function",
-        "z": "b1a3a4c6.7f2a18",
+        "z": "7cf93f082104e584",
         "name": "Normalize & split",
-        "func": "// outputs: chart, tempGauge, humGauge, presGauge, lastUpdateText\nvar p = msg.payload || {};\nvar t = Number(p.temperature || 0);\nvar h = Number(p.humidity || 0);\nvar pres = Number(p.pressure || 0);\nvar ts = new Date(p.timestamp || Date.now()).getTime();\n\nvar msgTempChart = { payload: [ [ts, t] ] };\nvar msgTempGauge = { payload: t };\nvar msgHumGauge  = { payload: h };\nvar msgPresGauge = { payload: pres };\nvar msgText = { payload: { timestamp: p.timestamp || new Date().toISOString(), device_id: p.device_id || 'station-1' } };\n\nreturn [msgTempChart, msgTempGauge, msgHumGauge, msgPresGauge, msgText];",
-        "outputs": 5,
+        "func": "// Outputs: 1 -> UI & 2 -> Influx line protocol POST\nvar p = msg.payload || {};\nvar t = Number(p.temperature || 0);\nvar h = Number(p.humidity || 0);\nvar pres = Number(p.pressure || 0);\nvar device = p.device_id || 'station-1';\nvar ts_ns = Date.now() * 1000000; // nanoseconds for Influx\n\n// Message to UI (send normalized object)\nvar uiMsg = { payload: { device_id: device, timestamp: p.timestamp || new Date().toISOString(), temperature: t, humidity: h, pressure: pres } };\n\n// InfluxDB line protocol: measurement=weather, tag device_id, fields temperature,humidity,pressure\nvar line = `weather,device_id=${device} temperature=${t},humidity=${h},pressure=${pres} ${ts_ns}`;\nvar influxMsg = { payload: line, url: 'http://influxdb:8086/write?db=weather', headers: {'Content-Type':'text/plain'} };\n\nreturn [uiMsg, influxMsg];",
+        "outputs": 2,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
-        "x": 560,
+        "x": 580,
         "y": 120,
         "wires": [
-            [],
             [
-                "ui_gauge_temp"
+                "14540c1a22af1ab1",
+                "7831f7a36e657477",
+                "8f3c58eafeeea952",
+                "11d061920cc2d3cc",
+                "75cde49fb0474ed2"
             ],
             [
-                "ui_gauge_hum"
-            ],
-            [
-                "ui_gauge_pres"
-            ],
-            [
-                "ui_text_last"
+                "73458cbc2cb44182"
             ]
         ]
     },
     {
-        "id": "ui_gauge_temp",
+        "id": "14540c1a22af1ab1",
+        "type": "ui_chart",
+        "z": "7cf93f082104e584",
+        "name": "Temperature Chart",
+        "group": "ui_group_weather",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "label": "Temperature (°C)",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "no data",
+        "dot": false,
+        "ymin": "-10",
+        "ymax": "50",
+        "removeOlder": "60",
+        "removeOlderUnit": "3600",
+        "outputs": 1,
+        "x": 900,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "7831f7a36e657477",
         "type": "ui_gauge",
-        "z": "b1a3a4c6.7f2a18",
+        "z": "7cf93f082104e584",
         "name": "Temp Gauge",
         "group": "ui_group_weather",
         "order": 2,
@@ -120,21 +239,14 @@
         "format": "{{value}}",
         "min": "-10",
         "max": "50",
-        "colors": [
-            "#00b500",
-            "#e6e600",
-            "#ca3838"
-        ],
-        "seg1": "",
-        "seg2": "",
-        "x": 820,
-        "y": 120,
+        "x": 900,
+        "y": 140,
         "wires": []
     },
     {
-        "id": "ui_gauge_hum",
+        "id": "8f3c58eafeeea952",
         "type": "ui_gauge",
-        "z": "b1a3a4c6.7f2a18",
+        "z": "7cf93f082104e584",
         "name": "Humidity Gauge",
         "group": "ui_group_weather",
         "order": 3,
@@ -146,21 +258,14 @@
         "format": "{{value}}",
         "min": "0",
         "max": "100",
-        "colors": [
-            "#00b500",
-            "#e6e600",
-            "#ca3838"
-        ],
-        "seg1": "",
-        "seg2": "",
-        "x": 820,
-        "y": 180,
+        "x": 900,
+        "y": 200,
         "wires": []
     },
     {
-        "id": "ui_gauge_pres",
+        "id": "11d061920cc2d3cc",
         "type": "ui_gauge",
-        "z": "b1a3a4c6.7f2a18",
+        "z": "7cf93f082104e584",
         "name": "Pressure Gauge",
         "group": "ui_group_weather",
         "order": 4,
@@ -172,21 +277,14 @@
         "format": "{{value}}",
         "min": "980",
         "max": "1050",
-        "colors": [
-            "#00b500",
-            "#e6e600",
-            "#ca3838"
-        ],
-        "seg1": "",
-        "seg2": "",
-        "x": 820,
-        "y": 240,
+        "x": 900,
+        "y": 260,
         "wires": []
     },
     {
-        "id": "ui_text_last",
+        "id": "75cde49fb0474ed2",
         "type": "ui_text",
-        "z": "b1a3a4c6.7f2a18",
+        "z": "7cf93f082104e584",
         "group": "ui_group_weather",
         "order": 5,
         "width": 0,
@@ -195,8 +293,43 @@
         "label": "Last update",
         "format": "{{msg.payload.timestamp}}",
         "layout": "row-spread",
-        "x": 820,
-        "y": 300,
+        "x": 900,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "73458cbc2cb44182",
+        "type": "http request",
+        "z": "7cf93f082104e584",
+        "name": "Write to InfluxDB",
+        "method": "POST",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "authType": "",
+        "x": 740,
+        "y": 200,
+        "wires": [
+            [
+                "f66eadba5139b9b3"
+            ]
+        ]
+    },
+    {
+        "id": "f66eadba5139b9b3",
+        "type": "debug",
+        "z": "7cf93f082104e584",
+        "name": "Influx write debug",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "x": 940,
+        "y": 200,
         "wires": []
     }
 ]

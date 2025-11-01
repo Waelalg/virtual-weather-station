@@ -3,8 +3,8 @@ services:
   mosquitto:
     image: eclipse-mosquitto:2.0
     ports:
-      - "1883:1883"     # MQTT TCP (host -> container)
-      - "9001:9001"     # Websocket (optional)
+      - "1883:1883"
+      - "9001:9001"
     volumes:
       - ./mosquitto/config:/mosquitto/config:ro
       - ./mosquitto/data:/mosquitto/data
@@ -12,8 +12,27 @@ services:
   nodered:
     image: nodered/node-red:latest
     ports:
-      - "1880:1880"     # Node-RED editor + dashboard
+      - "1880:1880"
     depends_on:
       - mosquitto
+      - influxdb
     volumes:
       - ./nodered/data:/data
+
+  influxdb:
+    image: influxdb:1.8
+    ports:
+      - "8086:8086"
+    volumes:
+      - ./influxdb/data:/var/lib/influxdb
+    environment:
+      - INFLUXDB_HTTP_AUTH_ENABLED=false
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    depends_on:
+      - influxdb
+    volumes:
+      - ./grafana/data:/var/lib/grafana

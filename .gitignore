@@ -1,0 +1,14 @@
+# Ignore data volumes
+influxdb/data/
+grafana/data/
+
+# Node-RED runtime data
+node-red/.config*
+node-red/node_modules/
+node-red/*.log
+node-red/package-lock.json
+
+# Docker artifacts
+*.pid
+*.sock
+.env
