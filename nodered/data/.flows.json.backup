@@ -1,6 +1,6 @@
 [
     {
-        "id": "b1a3a4c6.7f2a18",
+        "id": "e95097f285c605c8",
         "type": "tab",
         "label": "Virtual Weather Station",
         "disabled": false,
@@ -140,9 +140,9 @@
         }
     },
     {
-        "id": "mqtt_in",
+        "id": "3b3348accc10986a",
         "type": "mqtt in",
-        "z": "b1a3a4c6.7f2a18",
+        "z": "e95097f285c605c8",
         "name": "MQTT in - weather/station/1",
         "topic": "weather/station/1",
         "qos": "1",
@@ -153,14 +153,14 @@
         "y": 120,
         "wires": [
             [
-                "json_parse"
+                "fd70ccfeb6c83ddf"
             ]
         ]
     },
     {
-        "id": "json_parse",
+        "id": "fd70ccfeb6c83ddf",
         "type": "json",
-        "z": "b1a3a4c6.7f2a18",
+        "z": "e95097f285c605c8",
         "name": "Parse JSON",
         "property": "payload",
         "action": "",
@@ -169,42 +169,80 @@
         "y": 120,
         "wires": [
             [
-                "normalize"
+                "ce465687044f7e91"
             ]
         ]
     },
     {
-        "id": "normalize",
+        "id": "ce465687044f7e91",
         "type": "function",
-        "z": "b1a3a4c6.7f2a18",
+        "z": "e95097f285c605c8",
         "name": "Normalize & split",
-        "func": "// outputs: chart, tempGauge, humGauge, presGauge, lastUpdateText\nvar p = msg.payload || {};\nvar t = Number(p.temperature || 0);\nvar h = Number(p.humidity || 0);\nvar pres = Number(p.pressure || 0);\nvar ts = new Date(p.timestamp || Date.now()).getTime();\n\nvar msgTempChart = { payload: [ [ts, t] ] };\nvar msgTempGauge = { payload: t };\nvar msgHumGauge  = { payload: h };\nvar msgPresGauge = { payload: pres };\nvar msgText = { payload: { timestamp: p.timestamp || new Date().toISOString(), device_id: p.device_id || 'station-1' } };\n\nreturn [msgTempChart, msgTempGauge, msgHumGauge, msgPresGauge, msgText];",
+        "func": "// New Normalize & split — sends numeric payloads for chart & gauges, and text for last update\nvar p = msg.payload || {};\nvar t = Number(p.temperature || 0);\nvar h = Number(p.humidity || 0);\nvar pres = Number(p.pressure || 0);\nvar ts = p.timestamp || new Date().toISOString();\n\n// Chart expects a number (or time/value pairs). Using a number is simplest and safe.\nvar msgTempChart = { payload: t };     // UI chart: numeric payload\nvar msgTempGauge = { payload: t };     // temp gauge\nvar msgHumGauge  = { payload: h };     // humidity gauge\nvar msgPresGauge = { payload: pres };  // pressure gauge\nvar msgText = { payload: { timestamp: ts, device_id: p.device_id || 'station-1' } };\n\nreturn [ msgTempChart, msgTempGauge, msgHumGauge, msgPresGauge, msgText ];\n",
         "outputs": 5,
+        "timeout": "",
         "noerr": 0,
         "initialize": "",
         "finalize": "",
+        "libs": [],
         "x": 560,
         "y": 120,
         "wires": [
-            [],
             [
-                "ui_gauge_temp"
+                "e87e394de3f7b77c"
             ],
             [
-                "ui_gauge_hum"
+                "1158281400bcfe90"
             ],
             [
-                "ui_gauge_pres"
+                "4c625b8d91e582d5"
             ],
             [
-                "ui_text_last"
+                "122b88cf76c6d0bf"
+            ],
+            [
+                "8ca0fab0418546bf"
             ]
         ]
     },
     {
-        "id": "ui_gauge_temp",
+        "id": "e87e394de3f7b77c",
+        "type": "ui_chart",
+        "z": "e95097f285c605c8",
+        "name": "Temperature Chart",
+        "group": "ui_group_weather",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "label": "Temperature (°C)",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "no data",
+        "dot": false,
+        "ymin": "-10",
+        "ymax": "50",
+        "removeOlder": "60",
+        "removeOlderPoints": "",
+        "removeOlderUnit": "3600",
+        "useOneColor": false,
+        "colors": [
+            "#1f77b4",
+            "#ff7f0e",
+            "#2ca02c"
+        ],
+        "outputs": 1,
+        "x": 820,
+        "y": 60,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "1158281400bcfe90",
         "type": "ui_gauge",
-        "z": "b1a3a4c6.7f2a18",
+        "z": "e95097f285c605c8",
         "name": "Temp Gauge",
         "group": "ui_group_weather",
         "order": 2,
@@ -228,9 +266,9 @@
         "wires": []
     },
     {
-        "id": "ui_gauge_hum",
+        "id": "4c625b8d91e582d5",
         "type": "ui_gauge",
-        "z": "b1a3a4c6.7f2a18",
+        "z": "e95097f285c605c8",
         "name": "Humidity Gauge",
         "group": "ui_group_weather",
         "order": 3,
@@ -254,9 +292,9 @@
         "wires": []
     },
     {
-        "id": "ui_gauge_pres",
+        "id": "122b88cf76c6d0bf",
         "type": "ui_gauge",
-        "z": "b1a3a4c6.7f2a18",
+        "z": "e95097f285c605c8",
         "name": "Pressure Gauge",
         "group": "ui_group_weather",
         "order": 4,
@@ -280,9 +318,9 @@
         "wires": []
     },
     {
-        "id": "ui_text_last",
+        "id": "8ca0fab0418546bf",
         "type": "ui_text",
-        "z": "b1a3a4c6.7f2a18",
+        "z": "e95097f285c605c8",
         "group": "ui_group_weather",
         "order": 5,
         "width": 0,
@@ -292,6 +330,213 @@
         "format": "{{msg.payload.timestamp}}",
         "layout": "row-spread",
         "x": 820,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "8df05a9c595c3384",
+        "type": "ui_button",
+        "z": "e95097f285c605c8",
+        "name": "LED ON",
+        "group": "ui_group_weather",
+        "order": 6,
+        "width": 3,
+        "height": 1,
+        "passthru": false,
+        "label": "ON",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "ON",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 180,
+        "y": 380,
+        "wires": [
+            [
+                "8a868370f7e5bf9d",
+                "2d4c1472322af65d"
+            ]
+        ]
+    },
+    {
+        "id": "a8be8d06ee74038f",
+        "type": "ui_button",
+        "z": "e95097f285c605c8",
+        "name": "LED OFF",
+        "group": "ui_group_weather",
+        "order": 7,
+        "width": 3,
+        "height": 1,
+        "passthru": false,
+        "label": "OFF",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "OFF",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 340,
+        "y": 380,
+        "wires": [
+            [
+                "8a868370f7e5bf9d",
+                "2d4c1472322af65d"
+            ]
+        ]
+    },
+    {
+        "id": "8a868370f7e5bf9d",
+        "type": "mqtt out",
+        "z": "e95097f285c605c8",
+        "name": "MQTT out - cmd",
+        "topic": "weather/station/1/cmd",
+        "qos": "0",
+        "retain": "false",
+        "broker": "mqtt_broker",
+        "x": 560,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "2d4c1472322af65d",
+        "type": "ui_text",
+        "z": "e95097f285c605c8",
+        "group": "ui_group_weather",
+        "order": 8,
+        "width": 6,
+        "height": 1,
+        "name": "Last command",
+        "label": "Last command",
+        "format": "{{msg.payload}}",
+        "layout": "row-center",
+        "x": 760,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "led_on",
+        "type": "inject",
+        "z": "e95097f285c605c8",
+        "name": "LED ON",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "weather/station/1/cmd",
+        "payload": "ON",
+        "payloadType": "str",
+        "x": 300,
+        "y": 220,
+        "wires": [
+            [
+                "mqtt_led_cmd"
+            ]
+        ]
+    },
+    {
+        "id": "led_off",
+        "type": "inject",
+        "z": "e95097f285c605c8",
+        "name": "LED OFF",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "weather/station/1/cmd",
+        "payload": "OFF",
+        "payloadType": "str",
+        "x": 300,
+        "y": 260,
+        "wires": [
+            [
+                "mqtt_led_cmd"
+            ]
+        ]
+    },
+    {
+        "id": "ui_button_on",
+        "type": "ui_button",
+        "z": "e95097f285c605c8",
+        "name": "ON Button",
+        "group": "ui_group_weather",
+        "order": 6,
+        "width": 3,
+        "height": 1,
+        "passthru": false,
+        "label": "💡 LED ON",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "#00c851",
+        "icon": "",
+        "payload": "ON",
+        "payloadType": "str",
+        "topic": "weather/station/1/cmd",
+        "x": 310,
+        "y": 320,
+        "wires": [
+            [
+                "mqtt_led_cmd"
+            ]
+        ]
+    },
+    {
+        "id": "ui_button_off",
+        "type": "ui_button",
+        "z": "e95097f285c605c8",
+        "name": "OFF Button",
+        "group": "ui_group_weather",
+        "order": 7,
+        "width": 3,
+        "height": 1,
+        "passthru": false,
+        "label": "💤 LED OFF",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "#ff4444",
+        "icon": "",
+        "payload": "OFF",
+        "payloadType": "str",
+        "topic": "weather/station/1/cmd",
+        "x": 310,
+        "y": 360,
+        "wires": [
+            [
+                "mqtt_led_cmd"
+            ]
+        ]
+    },
+    {
+        "id": "mqtt_led_cmd",
+        "type": "mqtt out",
+        "z": "e95097f285c605c8",
+        "name": "MQTT → ESP LED",
+        "topic": "",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mqtt_broker",
+        "x": 560,
         "y": 300,
         "wires": []
     }
